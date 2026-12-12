@@ -6,7 +6,16 @@ e preparação para entrevistas técnicas de estágio/júnior.
 - Linguagem: TypeScript (back-end e front-end)
 - Back-end: Node + Express, em `server/`
 - Front-end: React, em `client/` (ainda não criado)
-- Banco: PostgreSQL (ainda não configurado)
+- Banco: PostgreSQL na nuvem (Neon), ainda não conectado
+
+# Roadmap
+1. [x] Estrutura do projeto e API mínima em Express
+2. [ ] Banco de dados e CRUD de contatos
+3. [ ] Telas em React consumindo a API
+4. [ ] Login com JWT e rotas protegidas
+5. [ ] Funil de vendas (negócios por etapa)
+6. [ ] Testes, deploy e README
+7. [ ] Docker: containerizar API e banco (quero aprender, não pular)
 
 # Como trabalhar comigo
 - Antes de escrever código, explique em poucas linhas o que vai fazer e por quê.
