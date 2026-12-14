@@ -6,7 +6,8 @@ e preparação para entrevistas técnicas de estágio/júnior.
 - Linguagem: TypeScript (back-end e front-end)
 - Back-end: Node + Express, em `server/`
 - Front-end: React, em `client/` (ainda não criado)
-- Banco: PostgreSQL na nuvem (Neon), ainda não conectado
+- Banco: PostgreSQL na nuvem (Neon), acessado com `pg` (SQL puro)
+- Migrations: `node-pg-migrate`, em SQL, em `server/migrations/`
 
 # Roadmap
 1. [x] Estrutura do projeto e API mínima em Express
