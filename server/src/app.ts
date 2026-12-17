@@ -1,5 +1,6 @@
 import express from "express";
 import { pool } from "./db.js";
+import { contactsRouter } from "./routes/contacts.js";
 
 export const app = express();
 
@@ -14,3 +15,5 @@ app.get("/health", async (_req, res) => {
     res.status(503).json({ status: "error", database: "unreachable" });
   }
 });
+
+app.use("/contacts", contactsRouter);
