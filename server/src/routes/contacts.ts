@@ -25,6 +25,9 @@ const createContactSchema = z.object({
 // Tipo gerado a partir das regras acima (momento 1). Não precisa escrever à mão.
 type CreateContactInput = z.infer<typeof createContactSchema>;
 
+// O id chega na URL como texto ("5"). coerce converte para número antes de validar.
+const idParamSchema = z.coerce.number().int().positive();
+
 export const contactsRouter = Router();
 
 contactsRouter.get("/", async (_req, res) => {
@@ -43,6 +46,41 @@ contactsRouter.get("/", async (_req, res) => {
   `);
 
   res.json(result.rows);
+});
+
+contactsRouter.get("/:id", async (req, res) => {
+  const parsedId = idParamSchema.safeParse(req.params.id);
+
+  if (!parsedId.success) {
+    res.status(400).json({ error: "id deve ser um número inteiro positivo" });
+    return;
+  }
+
+  const result = await pool.query<Contact>(
+    `
+    SELECT
+      contacts.id,
+      contacts.name,
+      contacts.email,
+      contacts.phone,
+      contacts.company_id AS "companyId",
+      companies.name      AS "companyName",
+      contacts.created_at AS "createdAt"
+    FROM contacts
+    LEFT JOIN companies ON companies.id = contacts.company_id
+    WHERE contacts.id = $1
+    `,
+    [parsedId.data],
+  );
+
+  const contact = result.rows[0];
+
+  if (!contact) {
+    res.status(404).json({ error: "Contato não encontrado" });
+    return;
+  }
+
+  res.json(contact);
 });
 
 contactsRouter.post("/", async (req, res) => {
