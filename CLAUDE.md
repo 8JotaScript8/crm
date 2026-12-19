@@ -8,6 +8,7 @@ e preparação para entrevistas técnicas de estágio/júnior.
 - Front-end: React, em `client/` (ainda não criado)
 - Banco: PostgreSQL na nuvem (Neon), acessado com `pg` (SQL puro)
 - Migrations: `node-pg-migrate`, em SQL, em `server/migrations/`
+- Validação: Zod
 
 # Roadmap
 1. [x] Estrutura do projeto e API mínima em Express
@@ -26,5 +27,9 @@ e preparação para entrevistas técnicas de estágio/júnior.
 - Quando houver mais de uma opção (ex: Mongo vs Postgres, fetch vs axios),
   mostre os prós e contras e me deixe escolher.
 - Sugira uma mensagem de commit ao final de cada etapa.
+- Registre cada decisão e mudança de arquitetura na página de arquitetura
+  do CRM no meu Notion, não em arquivos do projeto. Se o conector do Notion
+  não estiver disponível, avise e anote em `docs/ARQUITETURA.md` (fora do Git)
+  para passar ao Notion depois.
 - Ao final de cada sessão, me faça 3 perguntas de entrevista
   sobre o que fizemos hoje.
