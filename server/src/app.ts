@@ -1,6 +1,7 @@
 import express from "express";
 import { pool } from "./db.js";
-import { contactsRouter } from "./routes/contacts.js";
+import { errorHandler } from "./middlewares/error-handler.js";
+import { contactsRouter } from "./modules/contacts/contacts.routes.js";
 
 export const app = express();
 
@@ -17,3 +18,6 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/contacts", contactsRouter);
+
+// Precisa ser o último: só recebe os erros das rotas registradas antes dele.
+app.use(errorHandler);
